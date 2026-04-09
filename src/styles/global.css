@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --purple:       #6c25ff;
+  --purple-light: #e8e0ff;
+  --gray-bg:      #f5f5f5;
+  --gray-text:    #888;
+  --border:       #ddd;
+  --text:         #1a1a1a;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #d0d0d0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ── Mobile Frame ── */
+.frame {
+  width: 390px;
+  height: 844px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 440px) {
+  body { background: white; align-items: flex-start; }
+  .frame { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
+}
+
+/* ── Scrollbar hiding (shared) ── */
+.page,
+.auth-page {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.page::-webkit-scrollbar,
+.auth-page::-webkit-scrollbar { display: none; }
+
+/* ── Page wrapper ── */
+.page { height: 100%; }
+
+/* ── Landing ── */
+.landing {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* pushes bottom card down — no spacer div needed */
+  background: var(--gray-bg);
+}
+
+.landing-bottom {
+  background: white;
+  padding: 32px 24px 40px;
+  border-radius: 20px 20px 0 0;
+}
+
+.landing-bottom h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.landing-bottom p {
+  font-size: 14px;
+  color: var(--gray-text);
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+/* ── Buttons ── */
+.btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn:active { opacity: 0.85; }
+
+.btn-primary   { background: var(--purple);       color: white;      margin-bottom: 12px; }
+.btn-secondary { background: var(--purple-light);  color: var(--text); }
+.btn-gray      { background: #c8c8c8;              color: white;      margin-top: 24px; }
+
+/* ── Auth Pages ── */
+.auth-page {
+  height: 100%;
+  background: var(--gray-bg);
+  padding: 40px 24px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-page h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+  margin-bottom: 28px;  /* space before first field, no separate subtitle on register */
+}
+
+/* Login page has a subtitle between h1 and fields */
+.auth-page .subtitle {
+  font-size: 14px;
+  color: var(--gray-text);
+  line-height: 1.5;
+  margin-top: -20px;    /* pull up below h1 */
+  margin-bottom: 28px;
+}
+
+/* Push Create Account / Login button to the bottom of the page */
+.auth-page .btn {
+  margin-top: auto;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+/* ── Input Field ──────────────────────────────────────────────────────────────
+   Label is ALWAYS on the top border — purple, small, straddling the line.
+   Placeholder text is always visible inside the input.
+   Border turns purple on focus.
+────────────────────────────────────────────────────────────────────────────── */
+.field {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.field input {
+  width: 100%;
+  padding: 16px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: white;
+  outline: none;
+  transition: border-color 0.18s;
+}
+
+.field input:focus { border-color: var(--purple); }
+
+/* Label sits permanently on the top border — never moves */
+.field label {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  transform: translateY(-50%);  /* straddles the border line */
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--purple);         /* always purple, matching the design */
+  background: white;            /* cuts cleanly through the border */
+  padding: 0 4px;
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* ── Radio Group ── */
+.radio-group { margin: 6px 0 4px; }
+
+.radio-group p {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.radio-options { display: flex; gap: 24px; }
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.radio-option input[type='radio'] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.15s;
+  flex-shrink: 0;
+}
+
+.radio-option input[type='radio']:checked { border-color: var(--purple); }
+
+.radio-option input[type='radio']:checked::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--purple);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ── Account ── */
+.account-header {
+  background: white;
+  padding: 18px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.account-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.account-body {
+  background: var(--gray-bg);
+  min-height: calc(100% - 57px);
+  padding: 24px 20px;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* <label> used as wrapper — cursor:pointer makes it clear it's interactive */
+.avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.avatar-wrap img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.camera-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--purple);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s;
+}
+
+.camera-badge:hover { opacity: 0.85; }
+
+.camera-badge svg { width: 13px; height: 13px; fill: white; }
+
+.profile-info h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.profile-info p { font-size: 13px; color: var(--gray-text); }
+
+.bio {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.divider {
+  border: none;
+  border-top: 1.5px dashed #ccc;
+  margin: 16px 0;
+}
